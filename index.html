@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="data.css">
+    <link rel="manifest" href="manifest.json">
+    <title>To Do List</title>
+</head>
+
+<style>
+
+    Body{
+    background-color: #55d4cf;
+}
+#listContainer{
+    background-color: rgb(140, 140, 140);
+    width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+ul{
+    list-style-type: none;
+    padding: 0;
+}
+</style>
+
+<body>
+    <div id="listContainer">
+        <h1>My To do List</h1>
+        <input type="text" id="textfield" placeholder="Enter a task">
+        <button type="submit"  id="addButton" onclick="addtask()">Add Task</button>
+        <ul id="taskList"></ul>
+            
+    </div>
+    <script>
+         const taskList = document.getElementById('taskList');
+
+         function addtask(){
+            const textfield = document.getElementById('textfield');
+            const task = textfield.value.trim();
+            if(task){
+                const li = document.createElement('li');
+                li.textContent = task;
+                taskList.appendChild(li);
+                textfield.value = '';
+            }
+            }
+    </script>
+</body>
+</html>
